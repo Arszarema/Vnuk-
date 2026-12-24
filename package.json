@@ -1,0 +1,15 @@
+{
+  "name": "mehdi-greeting-card",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "lint": "node --check build.mjs && node --check server.mjs && node --check card-logic.js && node --check media-store.js && node --check app.js"
+  },
+  "devDependencies": {}
+}

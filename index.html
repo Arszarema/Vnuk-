@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F2E8" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Мяхди" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="description"
+      content="Памятная детская открытка с чеченскими и исламскими орнаментами в честь рождения внука Мяхди: пожелания от дедушки и бабушки, фотоальбом, видео первой встречи и встроенные нашиды на чеченском и русском языках."
+    />
+    <meta property="og:title" content="Мяхди — Открытка от дедушки и бабушки" />
+    <meta
+      property="og:description"
+      content="Дала декъалвойла хьо, сан хьоме йоьӀан кӀант Мяхди! Пожелания дедушки и бабушки со встроенным нашидом."
+    />
+    <meta property="og:image" content="/src/assets/images/mehdi_cover.jpg" />
+    <title>Мяхди — Открытка от дедушки и бабушки</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="apple-touch-icon" href="/src/assets/images/mehdi_cover.jpg" />
+    <link rel="preload" as="image" href="/src/assets/images/mehdi_cover.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="/src/assets/images/mehdi_cherkesska.jpg" />
+    <link rel="preload" as="image" href="/src/assets/images/mehdi_smile.jpg" />
+    <link rel="preload" as="image" href="/src/assets/images/mehdi_sleep.jpg" />
+    <link rel="preload" as="image" href="/src/assets/images/first_meeting_poster.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="card-logic.js"></script>
+    <script defer src="media-store.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="is-sealed">
+    <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="istang-frieze" width="48" height="20" patternUnits="userSpaceOnUse">
+          <rect width="48" height="20" fill="#1B4332" />
+          <path d="M0 1H48M0 19H48" stroke="#C9A86A" stroke-width="1" opacity="0.85" />
+          <polygon points="24,2.5 31,10 24,17.5 17,10" fill="none" stroke="#DFC48D" stroke-width="1.2" />
+          <polygon points="24,6 28,10 24,14 20,10" fill="#C9A86A" />
+          <path d="M0 10L6 4L12 10L6 16Z" fill="none" stroke="#8FB09C" stroke-width="1" />
+          <path d="M36 10L42 4L48 10L42 16Z" fill="none" stroke="#8FB09C" stroke-width="1" />
+          <circle cx="6" cy="10" r="1.4" fill="#DFC48D" />
+          <circle cx="42" cy="10" r="1.4" fill="#DFC48D" />
+          <path d="M12 10H17M31 10H36" stroke="#C9A86A" stroke-width="0.9" opacity="0.7" />
+        </pattern>
+        <pattern id="istang-light" width="40" height="14" patternUnits="userSpaceOnUse">
+          <path d="M0 0.75H40M0 13.25H40" stroke="#C9A86A" stroke-width="0.7" opacity="0.55" />
+          <polygon points="20,2 25.5,7 20,12 14.5,7" fill="none" stroke="#A68243" stroke-width="1" />
+          <polygon points="20,4.5 22.5,7 20,9.5 17.5,7" fill="#1B4332" opacity="0.8" />
+          <path d="M0 7L4.5 3.5L9 7L4.5 10.5Z" fill="none" stroke="#7C9A87" stroke-width="0.8" />
+          <path d="M31 7L35.5 3.5L40 7L35.5 10.5Z" fill="none" stroke="#7C9A87" stroke-width="0.8" />
+        </pattern>
+      </defs>
+    </svg>
+
+    <div
+      class="envelope-gate no-print"
+      id="envelope-gate"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="envelope-title"
+    >
+      <div class="envelope-card" id="envelope-card">
+        <div class="istang-strip" aria-hidden="true">
+          <svg preserveAspectRatio="none">
+            <rect width="100%" height="100%" fill="url(#istang-frieze)" />
+          </svg>
+        </div>
+
+        <div class="envelope-flap-wrap" aria-hidden="true">
+          <svg class="envelope-flap-svg" viewBox="0 0 680 150" preserveAspectRatio="none" fill="none">
+            <path d="M0 0H680L340 132Z" fill="#EDF3EE" />
+            <path d="M0 0L340 132L680 0" stroke="#C9A86A" stroke-width="1.6" />
+            <path d="M24 0L340 120L656 0" stroke="#A68243" stroke-width="0.8" opacity="0.6" />
+          </svg>
+          <div class="envelope-seal-anchor">
+            <button
+              type="button"
+              class="wax-seal-btn"
+              id="envelope-seal-btn"
+              aria-label="Открыть открытку"
+              tabindex="-1"
+            >
+              <svg viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                <circle cx="44" cy="44" r="41" fill="#1B4332" stroke="#C9A86A" stroke-width="2" />
+                <circle cx="44" cy="44" r="35" stroke="#DFC48D" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85" />
+                <rect x="27" y="27" width="34" height="34" stroke="#C9A86A" stroke-width="1.5" />
+                <rect x="27" y="27" width="34" height="34" transform="rotate(45 44 44)" stroke="#DFC48D" stroke-width="1.5" />
+                <path d="M48.8 34.4a10.6 10.6 0 1 0 0 19.2 8.2 8.2 0 1 1 0-19.2Z" fill="#F7F2E8" />
+                <circle cx="52.4" cy="39" r="2" fill="#DFC48D" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="envelope-body">
+          <p class="envelope-meta">
+            <span>С рождением внука</span>
+            <span aria-hidden="true">·</span>
+            <span>От дедушки и бабушки</span>
+            <span class="meta-pair"><span aria-hidden="true">· </span><span class="tabular">27 октября 2026</span></span>
+          </p>
+
+          <p class="envelope-recipient">Сан хьоме йоьӀан кӀант</p>
+          <h1 class="envelope-title" id="envelope-title">Мяхди</h1>
+
+          <div class="envelope-divider" aria-hidden="true">
+            <svg viewBox="0 0 180 14" fill="none">
+              <path d="M0 7H74M106 7H180" stroke="#C9A86A" stroke-width="1" />
+              <path d="M90 1.5L96 7L90 12.5L84 7Z" fill="#1B4332" />
+              <circle cx="90" cy="7" r="1.8" fill="#DFC48D" />
+            </svg>
+          </div>
+
+          <p class="envelope-note">
+            Открытка запечатана с любовью и дуа. Нажмите, чтобы открыть её и включить нашид.
+          </p>
+
+          <button type="button" class="btn-primary envelope-open-btn" id="envelope-open-btn">
+            Открыть открытку
+          </button>
+        </div>
+
+        <div class="istang-strip" aria-hidden="true">
+          <svg preserveAspectRatio="none">
+            <rect width="100%" height="100%" fill="url(#istang-frieze)" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <header class="topbar no-print" aria-hidden="true" inert>
+      <div class="topbar-inner">
+        <a href="#cover" class="wordmark">
+          <img src="mark.svg" alt="" width="28" height="28" class="wordmark-mark" />
+          <span>Мяхди</span>
+        </a>
+        <nav class="nav" aria-label="Разделы открытки">
+          <a href="#cover">Открытка</a>
+          <a href="#grandfather">От дедушки</a>
+          <a href="#grandmother">От бабушки</a>
+          <a href="#gallery">Фото</a>
+          <a href="#meeting">Видео</a>
+          <a href="#nasheed">Нашид</a>
+        </nav>
+        <button
+          type="button"
+          class="btn-nav-audio"
+          id="nav-play-btn"
+          aria-pressed="false"
+        >
+          <svg id="nav-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+          </svg>
+          <svg id="nav-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+            <path d="M7 5h4v14H7V5zm6 0h4v14h-4V5z" />
+          </svg>
+          <span id="nav-play-label">Слушать нашид</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" aria-hidden="true" inert>
+      <section class="cover-section" id="cover" aria-label="Обложка открытки">
+        <div class="container">
+          <article class="cover-sheet" id="cover-sheet">
+            <div class="istang-strip" aria-hidden="true">
+              <svg preserveAspectRatio="none">
+                <rect width="100%" height="100%" fill="url(#istang-frieze)" />
+              </svg>
+            </div>
+
+            <div class="cover-grid">
+              <div class="cover-copy">
+                <div class="celestial-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 180 42" fill="none">
+                    <path d="M0 21H52" stroke="#C9A86A" stroke-width="0.9" opacity="0.65" />
+                    <path d="M128 21H180" stroke="#C9A86A" stroke-width="0.9" opacity="0.65" />
+                    <g transform="translate(90 21)">
+                      <rect x="-11" y="-11" width="22" height="22" stroke="#A68243" stroke-width="1.15" />
+                      <rect x="-11" y="-11" width="22" height="22" transform="rotate(45)" stroke="#1B4332" stroke-width="1.1" />
+                      <path d="M2.2-4.8a5.4 5.4 0 1 0 0 9.6 4.2 4.2 0 1 1 0-9.6Z" fill="#A68243" />
+                      <circle cx="4" cy="-2.2" r="1.1" fill="#1B4332" />
+                    </g>
+                    <path d="M65 21l2.2-2.2L69.4 21l-2.2 2.2Z" fill="#6E8F9C" opacity="0.8" />
+                    <path d="M110.6 21l2.2-2.2 2.2 2.2-2.2 2.2Z" fill="#6E8F9C" opacity="0.8" />
+                  </svg>
+                </div>
+
+                <p class="meta-line" id="cover-meta">
+                  <span class="meta-pair" id="card-occasion">С рождением внука</span>
+                  <span class="meta-pair"><span aria-hidden="true">· </span>От дедушки и бабушки</span>
+                  <span class="meta-pair"><span aria-hidden="true">· </span><span id="card-date" class="tabular">27 октября 2026</span></span>
+                </p>
+
+                <p class="recipient-line" id="card-recipient">Сан хьоме йоьӀан кӀант</p>
+                <h1 class="cover-title" id="card-headline">Мяхди</h1>
+
+                <div class="cover-ornament-rule" aria-hidden="true">
+                  <svg viewBox="0 0 220 18" fill="none">
+                    <path d="M0 9H86M134 9H220" stroke="#C9A86A" stroke-width="1" />
+                    <path d="M96 9l6-6 6 6-6 6Z" fill="#EDF3EE" stroke="#1B4332" stroke-width="1" />
+                    <path d="M110 1.5l7.5 7.5-7.5 7.5-7.5-7.5Z" fill="#1B4332" />
+                    <circle cx="110" cy="9" r="2.2" fill="#DFC48D" />
+                    <path d="M112 9l6-6 6 6-6 6Z" fill="#EDF3EE" stroke="#1B4332" stroke-width="1" />
+                  </svg>
+                </div>
+
+                <blockquote class="cover-quote" id="card-quote">
+                  «АлхьамдулиллахӀ, хьо тхуна веллачу Везачу АллахӀана хастам бу!»
+                </blockquote>
+
+                <div class="cover-actions no-print">
+                  <button type="button" class="btn-primary" id="open-card-btn">
+                    Открыть открытку и нашид
+                  </button>
+                  <button type="button" class="btn-link" id="cover-audio-btn">
+                    Послушать нашид
+                  </button>
+                </div>
+              </div>
+
+              <div class="cover-arch-col">
+                <div class="arch-stage">
+                  <svg class="arch-crown" viewBox="0 0 200 28" fill="none" aria-hidden="true">
+                    <path d="M20 22Q60 22 92 14M180 22Q140 22 108 14" stroke="#A68243" stroke-width="1" opacity="0.8" />
+                    <g transform="translate(100 13)">
+                      <rect x="-6.5" y="-6.5" width="13" height="13" stroke="#A68243" stroke-width="1" />
+                      <rect x="-6.5" y="-6.5" width="13" height="13" transform="rotate(45)" stroke="#1B4332" stroke-width="0.95" />
+                      <circle r="2" fill="#A68243" />
+                    </g>
+                    <path d="M52 10l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4Z" fill="#A68243" opacity="0.65" />
+                    <path d="M148 10l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4Z" fill="#6E8F9C" opacity="0.7" />
+                  </svg>
+                  <div class="arch-frame">
+                    <div class="arch-frame-inner">
+                      <img
+                        id="cover-image"
+                        src="/src/assets/images/mehdi_cover.jpg"
+                        alt="Малыш Мяхди в светлом наряде с орнаментом рядом с золотым фонарём, белыми цветами, подушкой с полумесяцем и мишкой"
+                        referrerpolicy="no-referrer"
+                        fetchpriority="high"
+                        decoding="sync"
+                      />
+                    </div>
+                  </div>
+                  <p class="arch-caption">Дала декъалвойла хьо, сан нур</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="istang-strip" aria-hidden="true">
+              <svg preserveAspectRatio="none">
+                <rect width="100%" height="100%" fill="url(#istang-frieze)" />
+              </svg>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="wishes-section" id="wishes" aria-label="Пожелания от дедушки и бабушки">
+        <div class="container">
+          <header class="section-heading">
+            <div class="mini-star-rule" aria-hidden="true">
+              <svg viewBox="0 0 180 18" fill="none">
+                <path d="M0 9H74M106 9H180" stroke="#C9A86A" stroke-width="0.9" />
+                <g transform="translate(90 9)">
+                  <rect x="-5" y="-5" width="10" height="10" stroke="#1B4332" stroke-width="1" />
+                  <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" stroke="#A68243" stroke-width="1" />
+                </g>
+              </svg>
+            </div>
+            <h2 class="section-title">Тёплые слова и дуа для внука</h2>
+            <p class="section-subtitle">
+              Две самые искренние молитвы — от дедушки и бабушки для маленького Мяхди
+            </p>
+          </header>
+
+          <div class="wishes-grid">
+            <article class="wish-card" id="grandfather" aria-labelledby="grandfather-heading">
+              <div class="wish-top-band" aria-hidden="true">
+                <svg preserveAspectRatio="none">
+                  <rect width="100%" height="100%" fill="url(#istang-light)" />
+                </svg>
+              </div>
+              <div class="wish-content">
+                <div class="wish-medallion is-tower" aria-hidden="true">
+                  <svg viewBox="0 0 72 56" fill="none">
+                    <path d="M4 46L22 24L33 36L46 20L68 46" stroke="#6E8F9C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+                    <path d="M29 46L31.5 18H40.5L43 46" fill="#EDF3EE" stroke="#1B4332" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M31.5 18L36 8L40.5 18Z" fill="#A68243" opacity="0.88" />
+                    <path d="M34.2 31a1.8 2.2 0 1 1 3.6 0V35H34.2Z" fill="#1B4332" />
+                    <path d="M34.5 23.5a1.5 1.8 0 1 1 3 0V26H34.5Z" fill="#1B4332" />
+                    <path d="M12 46H60" stroke="#A68243" stroke-width="1.2" stroke-linecap="round" />
+                    <path d="M16 14l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1Z" fill="#A68243" opacity="0.7" />
+                    <path d="M56 12l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9Z" fill="#6E8F9C" opacity="0.75" />
+                  </svg>
+                </div>
+                <p class="wish-kicker" id="grandfather-subtitle">Благословение и напутствие</p>
+                <h3 class="wish-title" id="grandfather-heading">От дедушки</h3>
+
+                <div class="wish-body" id="grandfather-paragraphs"></div>
+
+                <div class="wish-closing-row">
+                  <svg class="wish-mini-diamond" viewBox="0 0 28 12" fill="none" aria-hidden="true">
+                    <path d="M0 6H9M19 6H28" stroke="#C9A86A" stroke-width="1" />
+                    <path d="M14 1.5L18.5 6L14 10.5L9.5 6Z" fill="#1B4332" />
+                  </svg>
+                  <p class="wish-closing" id="grandfather-closing">Амин, йа Раббаль-Ӏаламин!</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="wish-card" id="grandmother" aria-labelledby="grandmother-heading">
+              <div class="wish-top-band" aria-hidden="true">
+                <svg preserveAspectRatio="none">
+                  <rect width="100%" height="100%" fill="url(#istang-light)" />
+                </svg>
+              </div>
+              <div class="wish-content">
+                <div class="wish-medallion is-moon" aria-hidden="true">
+                  <svg viewBox="0 0 72 56" fill="none">
+                    <circle cx="36" cy="28" r="20" fill="#EDF3EE" stroke="#C9A86A" stroke-width="0.9" stroke-dasharray="3 3" />
+                    <path d="M40.5 14a14 14 0 1 0 0 28 10.8 10.8 0 1 1 0-28Z" fill="#1B4332" />
+                    <path d="M46 19l1.3 2.9 2.9 1.3-2.9 1.3-1.3 2.9-1.3-2.9-2.9-1.3 2.9-1.3Z" fill="#A68243" />
+                    <circle cx="49" cy="31" r="1.7" fill="#6E8F9C" opacity="0.85" />
+                    <circle cx="19" cy="20" r="1.3" fill="#A68243" opacity="0.7" />
+                    <path d="M14 42Q24 38 30 43Q23 47 14 42Z" fill="#8FB09C" opacity="0.65" />
+                    <path d="M58 42Q48 38 42 43Q49 47 58 42Z" fill="#8FB09C" opacity="0.65" />
+                  </svg>
+                </div>
+                <p class="wish-kicker" id="grandmother-subtitle">С нежностью и молитвой</p>
+                <h3 class="wish-title" id="grandmother-heading">От бабушки</h3>
+
+                <div class="wish-body" id="grandmother-paragraphs"></div>
+
+                <div class="wish-closing-row">
+                  <svg class="wish-mini-diamond" viewBox="0 0 28 12" fill="none" aria-hidden="true">
+                    <path d="M0 6H9M19 6H28" stroke="#C9A86A" stroke-width="1" />
+                    <path d="M14 1.5L18.5 6L14 10.5L9.5 6Z" fill="#A68243" />
+                  </svg>
+                  <p class="wish-closing" id="grandmother-closing">Амин!</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="gallery" aria-labelledby="gallery-heading">
+        <div class="container">
+          <header class="section-heading">
+            <div class="mini-star-rule" aria-hidden="true">
+              <svg viewBox="0 0 180 18" fill="none">
+                <path d="M0 9H74M106 9H180" stroke="#C9A86A" stroke-width="0.9" />
+                <g transform="translate(90 9)">
+                  <rect x="-5" y="-5" width="10" height="10" stroke="#1B4332" stroke-width="1" />
+                  <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" stroke="#A68243" stroke-width="1" />
+                </g>
+              </svg>
+            </div>
+            <h2 class="section-title" id="gallery-heading">Первые мгновения</h2>
+            <p class="section-subtitle">
+              Памятные снимки маленького Мяхди в тёплых семейных тонах
+            </p>
+          </header>
+
+          <div class="gallery-grid">
+            <figure class="gallery-card">
+              <div class="wish-top-band" aria-hidden="true">
+                <svg preserveAspectRatio="none">
+                  <rect width="100%" height="100%" fill="url(#istang-light)" />
+                </svg>
+              </div>
+              <div class="gallery-stage">
+                <svg class="gallery-crown" viewBox="0 0 200 26" fill="none" aria-hidden="true">
+                  <path d="M22 20Q62 20 92 13M178 20Q138 20 108 13" stroke="#A68243" stroke-width="1" opacity="0.78" />
+                  <g transform="translate(100 12)">
+                    <rect x="-6" y="-6" width="12" height="12" stroke="#A68243" stroke-width="1" />
+                    <rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" stroke="#1B4332" stroke-width="0.95" />
+                    <circle r="1.8" fill="#A68243" />
+                  </g>
+                  <path d="M52 10l1.3 2.8 2.8 1.3-2.8 1.3-1.3 2.8-1.3-2.8-2.8-1.3 2.8-1.3Z" fill="#A68243" opacity="0.65" />
+                  <path d="M148 10l1.3 2.8 2.8 1.3-2.8 1.3-1.3 2.8-1.3-2.8-2.8-1.3 2.8-1.3Z" fill="#6E8F9C" opacity="0.7" />
+                </svg>
+                <div class="gallery-arch is-smile">
+                  <div class="gallery-arch-inner">
+                    <img
+                      id="gallery-smile-img"
+                      src="/src/assets/images/mehdi_smile.jpg"
+                      alt="Улыбающийся малыш Мяхди в чепчике с сердечками и пелёнке с оливковыми веточками на тёплом фоне с золотым фонарём и подушкой с полумесяцем"
+                      referrerpolicy="no-referrer"
+                      decoding="sync"
+                    />
+                  </div>
+                </div>
+              </div>
+              <figcaption class="gallery-caption-wrap">
+                <p class="wish-kicker">Первая улыбка</p>
+                <p class="gallery-caption">Тхан хьоме нур</p>
+              </figcaption>
+              <div class="wish-top-band" aria-hidden="true">
+                <svg preserveAspectRatio="none">
+                  <rect width="100%" height="100%" fill="url(#istang-light)" />
+                </svg>
+              </div>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="wish-top-band" aria-hidden="true">
+                <svg preserveAspectRatio="none">
+                  <rect width="100%" height="100%" fill="url(#istang-light)" />
+                </svg>
+              </div>
+              <div class="gallery-stage">
+                <svg class="gallery-crown" viewBox="0 0 200 26" fill="none" aria-hidden="true">
+                  <path d="M22 20Q62 20 92 13M178 20Q138 20 108 13" stroke="#A68243" stroke-width="1" opacity="0.78" />
+                  <g transform="translate(100 12)">
+                    <path d="M2.6-5.2a5.8 5.8 0 1 0 0 10.4 4.5 4.5 0 1 1 0-10.4Z" fill="#1B4332" />
+                    <circle cx="5.2" cy="-2.2" r="1.4" fill="#A68243" />
+                  </g>
+                  <path d="M52 10l1.3 2.8 2.8 1.3-2.8 1.3-1.3 2.8-1.3-2.8-2.8-1.3 2.8-1.3Z" fill="#6E8F9C" opacity="0.7" />
+                  <path d="M148 10l1.3 2.8 2.8 1.3-2.8 1.3-1.3 2.8-1.3-2.8-2.8-1.3 2.8-1.3Z" fill="#A68243" opacity="0.65" />
+                </svg>
+                <div class="gallery-arch is-sleep">
+                  <div class="gallery-arch-inner">
+                    <img
+                      id="gallery-sleep-img"
+                      src="/src/assets/images/mehdi_sleep.jpg"
+                      alt="Спящий малыш Мяхди в бежевом вязаном комбинезоне с пушистыми помпонами и белых пинетках на стёганом светлом покрывале"
+                      referrerpolicy="no-referrer"
+                      decoding="sync"
+                    />
+                  </div>
+                </div>
+              </div>
+              <figcaption class="gallery-caption-wrap">
+                <p class="wish-kicker">Сладкий сон</p>
+                <p class="gallery-caption">Дала синтем лойла</p>
+              </figcaption>
+              <div class="wish-top-band" aria-hidden="true">
+                <svg preserveAspectRatio="none">
+                  <rect width="100%" height="100%" fill="url(#istang-light)" />
+                </svg>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="meeting-section" id="meeting" aria-labelledby="meeting-heading">
+        <div class="container">
+          <article class="meeting-shell">
+            <div class="istang-strip is-slim" aria-hidden="true">
+              <svg preserveAspectRatio="none">
+                <rect width="100%" height="100%" fill="url(#istang-frieze)" />
+              </svg>
+            </div>
+
+            <div class="meeting-grid">
+              <div class="meeting-copy">
+                <div class="meeting-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 120 44" fill="none">
+                    <path d="M0 24H30M90 24H120" stroke="#C9A86A" stroke-width="0.9" opacity="0.7" />
+                    <path d="M40 36L49 24L55 30L63 18L76 36" stroke="#6E8F9C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+                    <path d="M55 36L56.8 16H63.2L65 36" fill="#EDF3EE" stroke="#1B4332" stroke-width="1.25" stroke-linejoin="round" />
+                    <path d="M56.8 16L60 8L63.2 16Z" fill="#A68243" />
+                    <path d="M43 36H77" stroke="#A68243" stroke-width="1.1" stroke-linecap="round" />
+                  </svg>
+                </div>
+
+                <p class="wish-kicker">Памятное видео · <span class="tabular">0:44</span></p>
+                <h2 class="meeting-title" id="meeting-heading">Первая встреча с дедушкой</h2>
+
+                <div class="meeting-rule" aria-hidden="true">
+                  <svg viewBox="0 0 180 14" fill="none">
+                    <path d="M0 7H74M106 7H180" stroke="#C9A86A" stroke-width="1" />
+                    <path d="M90 1.5L96 7L90 12.5L84 7Z" fill="#1B4332" />
+                    <circle cx="90" cy="7" r="1.8" fill="#DFC48D" />
+                  </svg>
+                </div>
+
+                <blockquote class="meeting-quote">
+                  «Дала декъалвойла хьо, сан йоьӀан кӀант...»
+                </blockquote>
+                <p class="meeting-text">
+                  Самое тёплое семейное мгновение — маленького Мяхди впервые приносят к дедушке.
+                  Искренняя радость, улыбки близких и бережные объятия, которые хочется хранить всю жизнь.
+                </p>
+
+                <div class="meeting-controls no-print">
+                  <button
+                    type="button"
+                    class="btn-primary meeting-play-btn"
+                    id="meeting-play-btn"
+                    aria-pressed="false"
+                  >
+                    <svg id="meeting-btn-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+                    </svg>
+                    <svg id="meeting-btn-pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                      <path d="M7 5h4v14H7V5zm6 0h4v14h-4V5z" />
+                    </svg>
+                    <span id="meeting-play-label">Смотреть видео</span>
+                  </button>
+                  <button type="button" class="btn-link" id="meeting-fullscreen-btn">
+                    На весь экран
+                  </button>
+                </div>
+
+                <p class="meeting-note">
+                  При запуске видео нашид автоматически ставится на паузу, чтобы были слышны голоса и смех семьи.
+                </p>
+              </div>
+
+              <div class="meeting-media-col">
+                <div class="meeting-stage">
+                  <div class="meeting-arch">
+                    <div class="meeting-arch-inner">
+                      <video
+                        id="meeting-video"
+                        class="meeting-video"
+                        poster="/src/assets/images/first_meeting_poster.jpg"
+                        preload="metadata"
+                        playsinline
+                        webkit-playsinline
+                        x-webkit-airplay="allow"
+                        aria-label="Видео: первая встреча маленького Мяхди с дедушкой"
+                      >
+                        <source src="/src/assets/video/first_meeting_grandfather.mp4" type="video/mp4" />
+                        Ваш браузер не поддерживает воспроизведение видео.
+                      </video>
+                      <button
+                        type="button"
+                        class="meeting-overlay-play no-print"
+                        id="meeting-overlay-play"
+                        aria-label="Воспроизвести видео первой встречи с дедушкой"
+                      >
+                        <span class="meeting-overlay-ring">
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M8.5 5.5v13l10.5-6.5L8.5 5.5z" />
+                          </svg>
+                        </span>
+                      </button>
+                      <img
+                        class="meeting-print-poster"
+                        src="/src/assets/images/first_meeting_poster.jpg"
+                        alt="Первая встреча маленького Мяхди с дедушкой"
+                      />
+                    </div>
+                  </div>
+                  <p class="arch-caption">Дедушка впервые держит внука на руках</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="istang-strip is-slim" aria-hidden="true">
+              <svg preserveAspectRatio="none">
+                <rect width="100%" height="100%" fill="url(#istang-frieze)" />
+              </svg>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nasheed-section" id="nasheed" aria-labelledby="audio-heading">
+        <div class="container">
+          <div class="nasheed-shell">
+            <div class="istang-strip is-slim" aria-hidden="true">
+              <svg preserveAspectRatio="none">
+                <rect width="100%" height="100%" fill="url(#istang-frieze)" />
+              </svg>
+            </div>
+
+            <div class="nasheed-player-block no-print" id="audio-dropzone">
+              <div class="audio-top">
+                <div class="audio-heading-wrap">
+                  <p class="meta-line">
+                    <span>Встроенный нашид</span>
+                    <span aria-hidden="true">·</span>
+                    <span id="audio-status-text">Готов к воспроизведению</span>
+                  </p>
+                  <h2 id="audio-heading" class="audio-title">ЙоьӀан кӀант Мяхди</h2>
+                  <p class="audio-subtitle" id="audio-artist">На чеченском языке · Семейное посвящение</p>
+                </div>
+
+                <div class="audio-top-controls">
+                  <div class="track-switcher" role="tablist" aria-label="Выбор версии нашида">
+                    <button
+                      type="button"
+                      role="tab"
+                      class="track-tab is-active"
+                      id="track-tab-ce"
+                      data-track-id="ce"
+                      aria-selected="true"
+                    >
+                      На чеченском
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      class="track-tab"
+                      id="track-tab-ru"
+                      data-track-id="ru"
+                      aria-selected="false"
+                    >
+                      На русском
+                    </button>
+                  </div>
+
+                  <div class="audio-live-bars" id="audio-bars" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="audio-controls-row">
+                <button
+                  type="button"
+                  class="play-btn"
+                  id="play-toggle"
+                  aria-label="Воспроизвести нашид"
+                  aria-pressed="false"
+                >
+                  <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+                  </svg>
+                  <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                    <path d="M7 5h4v14H7V5zm6 0h4v14h-4V5z" />
+                  </svg>
+                </button>
+
+                <div class="progress-wrap">
+                  <input
+                    type="range"
+                    id="audio-seek"
+                    class="seek-slider"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Перемотка нашида"
+                  />
+                  <div class="time-row tabular">
+                    <span id="audio-current">0:00</span>
+                    <span id="audio-duration">3:22</span>
+                  </div>
+                </div>
+
+                <div class="audio-utility">
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    id="loop-toggle"
+                    aria-label="Повтор нашида"
+                    aria-pressed="true"
+                    title="Повтор"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M17 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M3 11v-1a4 4 0 0 1 4-4h14" stroke-linecap="round" />
+                      <path d="M7 22l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M21 13v1a4 4 0 0 1-4 4H3" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    id="mute-toggle"
+                    aria-label="Выключить звук"
+                    aria-pressed="false"
+                    title="Звук"
+                  >
+                    <svg id="icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round" />
+                      <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke-linecap="round" />
+                      <path d="M18.5 5.5a9 9 0 0 1 0 13" stroke-linecap="round" />
+                    </svg>
+                    <svg id="icon-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" hidden>
+                      <path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round" />
+                      <path d="M16 9l5 6m0-6l-5 6" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <p class="audio-hint" id="audio-hint">
+                Нажмите на любой куплет ниже, чтобы перейти к нужному месту в песне.
+              </p>
+              <p class="audio-error" id="audio-error" role="alert" hidden></p>
+
+              <audio
+                id="nasheed-audio"
+                preload="metadata"
+                playsinline
+                webkit-playsinline
+                src="/assets/aistudio/____________________b4776d97.mp3"
+              ></audio>
+            </div>
+
+            <div class="lyrics-layout">
+              <div class="lyrics-column">
+                <div class="lyrics-header">
+                  <p class="wish-kicker">Слова песни</p>
+                  <h3 class="lyrics-title">Текст нашида</h3>
+                </div>
+                <div class="lyrics-grid" id="lyrics-list"></div>
+              </div>
+
+              <aside class="lyrics-aside">
+                <figure class="keepsake-figure">
+                  <div class="keepsake-arch">
+                    <img
+                      id="letter-image"
+                      src="/src/assets/images/mehdi_cherkesska.jpg"
+                      alt="Малыш Мяхди в светлой черкеске с чеченским орнаментом рядом с вышитой подушкой с мечетью и плюшевым мишкой"
+                      referrerpolicy="no-referrer"
+                      decoding="sync"
+                    />
+                  </div>
+                  <figcaption class="keepsake-caption" id="photo-caption">
+                    Дала декъалвойла хьо, Мяхди
+                  </figcaption>
+                </figure>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="actions-bar no-print" aria-label="Действия с открыткой">
+        <div class="container actions-inner">
+          <button type="button" class="btn-outline" id="copy-text-btn">Скопировать все пожелания</button>
+          <button type="button" class="btn-outline" id="print-card-btn">Распечатать открытку</button>
+          <button type="button" class="btn-link" id="close-card-btn">Закрыть открытку</button>
+          <button type="button" class="btn-link" id="open-editor">Настроить открытку</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer no-print" aria-hidden="true" inert>
+      <div class="container footer-inner">
+        <span>С любовью и дуа от дедушки и бабушки для Мяхди</span>
+        <span id="footer-year" class="tabular">27 октября 2026</span>
+      </div>
+    </footer>
+
+    <dialog class="editor-dialog no-print" id="editor-dialog" aria-labelledby="editor-title">
+      <div class="editor-panel">
+        <div class="editor-header">
+          <h2 id="editor-title" tabindex="-1">Настройка открытки</h2>
+          <button type="button" class="icon-close" id="close-editor" aria-label="Закрыть настройки">×</button>
+        </div>
+        <form class="editor-form" id="editor-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="ed-headline">Имя внука</label>
+              <input id="ed-headline" name="headline" type="text" />
+            </div>
+            <div class="field">
+              <label for="ed-date">Дата рождения</label>
+              <input id="ed-date" name="dateLine" type="text" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ed-recipient">Обращение</label>
+            <input id="ed-recipient" name="recipientLine" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="ed-occasion">Повод</label>
+            <input id="ed-occasion" name="occasion" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="ed-quote">Эпиграф на обложке</label>
+            <textarea id="ed-quote" name="blessingQuote" rows="2"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="ed-grandfather">Пожелание от дедушки (абзацы через пустую строку)</label>
+            <textarea id="ed-grandfather" name="grandfatherText" rows="6"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="ed-grandmother">Пожелание от бабушки (абзацы через пустую строку)</label>
+            <textarea id="ed-grandmother" name="grandmotherText" rows="6"></textarea>
+          </div>
+
+          <div class="field-divider"></div>
+
+          <div class="field">
+            <label for="ed-nasheed-title">Название нашида</label>
+            <input id="ed-nasheed-title" name="nasheedTitle" type="text" />
+          </div>
+
+          <div class="field">
+            <label>Аудиофайл нашида</label>
+            <div class="file-controls">
+              <button type="button" class="btn-outline" id="ed-upload-audio">Заменить аудиофайл</button>
+              <button type="button" class="btn-link" id="remove-audio-btn" hidden>Вернуть встроенный</button>
+              <span class="file-meta" id="ed-audio-meta">Встроенный нашид подключён</span>
+            </div>
+            <input
+              type="file"
+              id="audio-file-input"
+              accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac"
+              hidden
+            />
+          </div>
+
+          <div class="field">
+            <label>Иллюстрация или фото малыша</label>
+            <div class="file-controls">
+              <button type="button" class="btn-outline" id="ed-upload-photo">Загрузить фото</button>
+              <button type="button" class="btn-link" id="ed-reset-photo" hidden>Вернуть фото</button>
+            </div>
+            <input type="file" id="photo-file-input" accept="image/jpeg,image/png,image/webp" hidden />
+          </div>
+
+          <div class="field">
+            <label for="ed-photo-caption">Подпись под иллюстрацией</label>
+            <input id="ed-photo-caption" name="photoCaption" type="text" />
+          </div>
+
+          <div class="editor-actions">
+            <button type="submit" class="btn-primary">Сохранить изменения</button>
+            <button type="button" class="btn-outline" id="reset-defaults-btn">Сбросить</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <noscript>
+      <div class="noscript-banner">Для прослушивания встроенного нашида и интерактивного текста включите JavaScript.</div>
+    </noscript>
+  </body>
+</html>
